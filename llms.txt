@@ -13,6 +13,7 @@ Drafts marked "draft" or "for review" have not been reviewed outside the lab. No
 - [Hidden Dynasties](https://nestegglab.github.io/papers/hidden-dynasties.html): working paper modelling how dynasty trusts affect the top wealth share (DOI 10.5281/zenodo.23887180; code at https://github.com/nestegglab/hidden-dynasties)
 - [Locked In](https://nestegglab.github.io/papers/basis-and-top-wealth.html): research in progress (design only, no results) on capital gains basis, step-up at death and top wealth
 - [Where Top Wealth Goes](https://nestegglab.github.io/papers/where-top-wealth-goes.html): research in progress (design only, no results) on routing top wealth through families, charitable capital, child accounts and taxes
+- [The Estate Game](https://nestegglab.github.io/papers/estate-game.html): research in progress (model draft, illustrative simulations) on band–dynasty equilibrium, linking forager bands and dynasty trusts; code at https://nestegglab.github.io/papers/estate-game-code/README.md
 
 ## Family statements and forms (drafts for review)
 

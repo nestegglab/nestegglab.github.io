@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Estate Game (research in progress) · Nest Egg Lab</title>
+<meta name="description" content="Research in progress: band–dynasty equilibrium, a two-level game linking forager bands and dynasty trusts, with proofs, simulations and code.">
+<link rel="canonical" href="https://nestegglab.github.io/papers/estate-game.html">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d2422; --muted: #5b6662;
+    --line: #e4e1d9; --accent: #2f6b55; --accent-soft: #e6f0eb; --max: 760px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816; --surface: #1b201e; --ink: #e8ece9; --muted: #a3ada8;
+      --line: #2c3431; --accent: #7fc0a4; --accent-soft: #1f2d27;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 30px; border-bottom: 1px solid var(--line); }
+  .brand { font: 600 15px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .kicker { font: 600 13px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--muted); margin: 22px 0 0; }
+  h1 { font-size: 36px; line-height: 1.18; margin: 10px 0 14px; font-weight: 600; }
+  .lede { font-size: 20px; color: var(--muted); margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 15px; }
+  section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+  h2 { font: 600 13px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
+  h3 { font-size: 20px; margin: 22px 0 8px; font-weight: 600; }
+  h3:first-of-type { margin-top: 0; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .keys { background: var(--accent-soft); border-radius: 10px; padding: 20px 22px; }
+  .keys ol { margin: 0; padding-left: 22px; }
+  .keys li { margin-bottom: 10px; }
+  .keys li:last-child { margin-bottom: 0; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin-top: 18px; }
+  nav.toc a { text-decoration: none; }
+  .tbl { overflow-x: auto; margin: 4px 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font: 600 12px/1.3 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  td:first-child { font-weight: 600; }
+  ul.brakes { list-style: none; padding: 0; margin: 0 0 14px; }
+  ul.brakes li { padding: 10px 14px 10px 16px; border-left: 3px solid var(--accent); margin-bottom: 10px; background: var(--surface); border-radius: 0 6px 6px 0; }
+  ul.brakes strong { display: block; font-size: 17px; }
+  ul.brakes span { color: var(--muted); font-size: 15px; }
+  .timeline { list-style: none; padding: 0; margin: 0 0 14px; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 14px 22px; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .timeline b { font: 600 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: block; color: var(--accent); }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; }
+  details > summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 20px; font-size: 19px; font-weight: 600; position: relative; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font: 400 24px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--accent); }
+  details[open] > summary::after { content: "\2212"; }
+  details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+  details .sub { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  details .body { padding: 0 20px 18px; }
+  .ev { display: inline-block; font: 600 11px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; margin: 2px 0 10px; }
+  .src { color: var(--muted); font-size: 14px; }
+  ol.refs { padding-left: 22px; font-size: 15px; }
+  ol.refs li { margin-bottom: 8px; }
+  .disclose { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 15px; }
+  .disclose p:last-child { margin-bottom: 0; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; } .lede { font-size: 18px; } header { padding-top: 36px; }
+    table { font-size: 14px; }
+  }
+  nav.site { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  nav.site a { color: var(--muted); text-decoration: none; }
+  nav.site a:hover, nav.site a[aria-current] { color: var(--accent); }
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Nest Egg Lab</a>
+    <nav class="site" aria-label="Site"><a href="../research.html">Research</a><a href="../concepts.html">Concepts</a><a href="../library.html">Library</a><a href="../family-office.html">Family statements</a><a href="../kit/README.md">Kit</a></nav>
+    <p class="kicker">Research in progress &middot; Working paper 4</p>
+    <h1>The Estate Game: Band&ndash;Dynasty Equilibrium from Forager Bands to Family Offices</h1>
+    <p class="lede">A forager band and a family with a dynasty trust both hold an estate that outlives its members. This paper treats them as two outcomes of the same game, and asks what decides which one a society reaches.</p>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.1, December 2026. Results come from proofs and small simulations with illustrative parameters; nothing has been estimated. Comments are welcome.</p>
+    <nav class="toc" aria-label="On this page"><a href="#idea">Idea</a><a href="#model">Model</a><a href="#results">Results</a><a href="#dynasty">The dynasty trust</a><a href="#calibration">Calibration</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="idea">
+    <h2>The idea</h2>
+    <p>For most of human history, people lived in bands that held their territory, knowledge and partnerships in common. Today, the wealthiest families hold fortunes in dynasty trusts that are meant to last forever. Both are estates held across generations. The <strong>band&ndash;dynasty equilibrium</strong> hypothesis is that keeping such an estate, sharing it and enforcing its rules is each member&rsquo;s best choice when everyone else does the same, and that groups face the same logic in dealing with one another.</p>
+    <p>The paper builds on Bowles and Choi&rsquo;s model of how private property and farming arose (<em>Journal of Political Economy</em>, 2019), which treats sharing and private property as two stable conventions inside a single population. It adds what they leave out: the same game played <strong>between</strong> groups, inheritance, and an application to modern dynasty trusts.</p>
+  </section>
+
+  <section id="model">
+    <h2>The model in brief</h2>
+    <p><strong>Inside a group,</strong> members play Bowles and Choi&rsquo;s game over what each produces. &ldquo;Civics&rdquo; share and punish anyone known to refuse; &ldquo;Bourgeois&rdquo; keep what they produce and sometimes contest what others hold.</p>
+    <p><strong>Between groups,</strong> the same game is played one level up, over access to estates in bad years. An open group lets in neighbours who reciprocate; a closed group keeps its estate to itself.</p>
+    <p><strong>The levels are linked.</strong> A group can pool only what its members haven&rsquo;t kept for themselves, and a member keeps a share of the group&rsquo;s insurance only while he shares. Two things drive the outcome: <strong>durability</strong> (how storable, ownable and easy to fence off wealth is) and <strong>shock correlation</strong> (whether neighbours&rsquo; bad years coincide).</p>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <h3>Four stable regimes</h3>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Share inside the group</th><th>Keep private inside</th></tr></thead>
+      <tbody>
+        <tr><td>Open between groups</td><td><strong>Band&ndash;dynasty equilibrium</strong> (forager bands)</td><td>Propertied network</td></tr>
+        <tr><td>Closed between groups</td><td><strong>Parochial estate</strong> (where the dynasty trust sits)</td><td>Closed property (early farming villages and states)</td></tr>
+      </tbody>
+    </table></div>
+    <p>The first three are always stable; the propertied network is stable only when durability and shock correlation are high. <span class="ev">Proven</span></p>
+
+    <h3>Durability and correlated shocks shrink the band regime</h3>
+    <p>The two levels reinforce each other: more closed neighbours make private property more attractive inside, and more private property inside makes closing more attractive. Because of this, every starting point that ends in the band regime under higher durability or shock correlation also ends there under lower values. Its basin shrinks steadily, and the basin of closed property grows. <span class="ev">Proven</span></p>
+
+    <h3>The band regime is the long-run outcome, and closed regimes need help to spread</h3>
+    <ul>
+      <li>With random deviations at both levels (as in Bowles and Choi), the band regime is where the system spends almost all its time when durability is low. Its share falls as durability and correlation rise, mostly into long unsettled spells rather than a new stable regime. <span class="ev">Simulated</span></li>
+      <li>On a ring of forty groups, a &ldquo;hearth&rdquo; of closed groups at a rich site never spreads by imitation or migration. It spreads only if durable assets support larger populations and durability is high along the frontier, by a simple condition that predicted every simulated case. <span class="ev">Simulated</span></li>
+    </ul>
+  </section>
+
+  <section id="dynasty">
+    <h2>Where the dynasty trust fits</h2>
+    <p>Bands could punish anyone who refused to share because their wealth could be seen. Durable wealth can be hidden. Once it can, peer punishment fails at high durability: in the simulations, sharing inside groups disappears entirely. Add a sanction from a third party (a trustee, the courts) and sharing inside survives again, split between open bands and closed, <strong>parochial estates</strong>.</p>
+    <p>That is the paper&rsquo;s account of the dynasty trust: an estate shared inside a lineage that beneficiaries can&rsquo;t carve up or sell, closed to everyone else, and held together by law rather than by peers. Inheritance is by descent, so transmission across generations is close to complete by design. <span class="ev">Simulated</span></p>
+  </section>
+
+  <section id="calibration">
+    <h2>Calibration so far</h2>
+    <ul>
+      <li><strong>Foragers.</strong> Using the parent&ndash;child wealth links and Gini coefficients measured across 21 small-scale societies (Borgerhoff Mulder et al., 2009), about 70% of what matters to foragers would be held through open estates, against 30&ndash;40% for herders and farmers.</li>
+      <li><strong>An honest gap.</strong> With shocks calibrated to foragers, the regime switch explains the rise in transmission but not most of the rise in inequality: it predicts a Gini of about 0.26 for farmers against 0.48 observed. Closed regimes must also enlarge wealth shocks, as Bowles and Fochesato (2024) emphasise.</li>
+      <li><strong>Dynasties.</strong> The <a href="hidden-dynasties.html">Hidden Dynasties</a> model finds that trusts raise the top 1% share by 2.4 points while leaving the economy-wide parent&ndash;child link almost unchanged. That is what a parochial estate confined to the very top would produce.</li>
+    </ul>
+  </section>
+
+  <section id="limits">
+    <h2>Limits and next steps</h2>
+    <ul>
+      <li>The enforcement result is numerical; it still needs a proof.</li>
+      <li>The long-run analysis is by simulation; a formal stochastic-stability analysis should back it.</li>
+      <li>Conflict between groups enters as a cost, not as a model of war.</li>
+      <li>The inequality gap needs regime-dependent shocks or returns.</li>
+      <li>All basin shares depend on illustrative parameters. The directions are the findings; the magnitudes are not.</li>
+    </ul>
+  </section>
+
+  <section id="code">
+    <h2>Code and related work</h2>
+    <p>Simulation code (Python and NumPy): <a href="estate-game-code/README.md">estate-game-code</a>. Background: <a href="../briefs/what-wealth-asks.html">Brief 3, What wealth asks of its owners</a>; <a href="hidden-dynasties.html">Working paper 1, Hidden Dynasties</a>; <a href="where-top-wealth-goes.html">Working paper 3, Where top wealth goes</a>.</p>
+    <ol class="refs">
+      <li>Bowles, S., and J.-K. Choi (2019). The Neolithic agricultural revolution and the origins of private property. <em>Journal of Political Economy</em> 127(5): 2186&ndash;2228.</li>
+      <li>Bowles, S., and M. Fochesato (2024). The origins of enduring economic inequality. <em>Journal of Economic Literature</em> 62(4): 1475&ndash;1537.</li>
+      <li>Borgerhoff Mulder, M., S. Bowles, T. Hertz, et al. (2009). Intergenerational wealth transmission and the dynamics of inequality in small-scale societies. <em>Science</em> 326: 682&ndash;688.</li>
+      <li>Bowles, S., J.-K. Choi and A. Hopfensitz (2003). The co-evolution of individual behaviors and social institutions. <em>Journal of Theoretical Biology</em> 223: 135&ndash;147.</li>
+      <li>Sitkoff, R. H., and M. Schanzenbach (2005). Jurisdictional competition for trust funds. <em>Yale Law Journal</em> 115: 356.</li>
+    </ol>
+    <div class="disclose">
+      <p><strong>About this page.</strong> Research in progress, not findings. The band&ndash;dynasty equilibrium hypothesis is Richard Berk&rsquo;s. Claude, an AI model made by Anthropic, helped develop the model, wrote and ran the simulations under the author&rsquo;s direction, and helped draft this page; the author is responsible for its content. &copy; 2026 Nest Egg Lab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="../">Nest Egg Lab</a> · <a href="../research.html">Research</a> · <a href="../concepts.html">Concepts</a> · <a href="../library.html">Library</a> · <a href="mailto:richard.berk@nestegglab.org">Contact</a> · © 2026 Nest Egg Lab · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+</footer>
+</body>
+</html>
