@@ -11,6 +11,8 @@ Drafts marked "draft" or "for review" have not been reviewed outside the lab. No
 - [Research program](https://nestegglab.github.io/research.html): the four lines of work and how the work is done
 - [Guiding concepts](https://nestegglab.github.io/concepts.html): 13 concepts, each labelled Measured, Documented, Argued or Open question
 - [Hidden Dynasties](https://nestegglab.github.io/papers/hidden-dynasties.html): working paper modelling how dynasty trusts affect the top wealth share (DOI 10.5281/zenodo.23887180; code at https://github.com/nestegglab/hidden-dynasties)
+- [Locked In](https://nestegglab.github.io/papers/basis-and-top-wealth.html): research in progress (design only, no results) on capital gains basis, step-up at death and top wealth
+- [Where Top Wealth Goes](https://nestegglab.github.io/papers/where-top-wealth-goes.html): research in progress (design only, no results) on routing top wealth through families, charitable capital, child accounts and taxes
 
 ## Family statements and forms (drafts for review)
 

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Top Wealth Goes (research in progress) · Nest Egg Lab</title>
+<meta name="description" content="Research in progress: how routing top wealth through families, charitable capital, direct child accounts or taxes changes the wealth distribution.">
+<link rel="canonical" href="https://nestegglab.github.io/papers/where-top-wealth-goes.html">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d2422; --muted: #5b6662;
+    --line: #e4e1d9; --accent: #2f6b55; --accent-soft: #e6f0eb; --max: 760px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816; --surface: #1b201e; --ink: #e8ece9; --muted: #a3ada8;
+      --line: #2c3431; --accent: #7fc0a4; --accent-soft: #1f2d27;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  header { padding: 48px 0 30px; border-bottom: 1px solid var(--line); }
+  .brand { font: 600 15px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .kicker { font: 600 13px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--muted); margin: 22px 0 0; }
+  h1 { font-size: 36px; line-height: 1.18; margin: 10px 0 14px; font-weight: 600; }
+  .lede { font-size: 20px; color: var(--muted); margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 15px; }
+  section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+  h2 { font: 600 13px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
+  h3 { font-size: 20px; margin: 22px 0 8px; font-weight: 600; }
+  h3:first-of-type { margin-top: 0; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .keys { background: var(--accent-soft); border-radius: 10px; padding: 20px 22px; }
+  .keys ol { margin: 0; padding-left: 22px; }
+  .keys li { margin-bottom: 10px; }
+  .keys li:last-child { margin-bottom: 0; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin-top: 18px; }
+  nav.toc a { text-decoration: none; }
+  .tbl { overflow-x: auto; margin: 4px 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font: 600 12px/1.3 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  td:first-child { font-weight: 600; }
+  ul.brakes { list-style: none; padding: 0; margin: 0 0 14px; }
+  ul.brakes li { padding: 10px 14px 10px 16px; border-left: 3px solid var(--accent); margin-bottom: 10px; background: var(--surface); border-radius: 0 6px 6px 0; }
+  ul.brakes strong { display: block; font-size: 17px; }
+  ul.brakes span { color: var(--muted); font-size: 15px; }
+  .timeline { list-style: none; padding: 0; margin: 0 0 14px; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 14px 22px; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .timeline b { font: 600 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: block; color: var(--accent); }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; }
+  details > summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 20px; font-size: 19px; font-weight: 600; position: relative; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font: 400 24px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--accent); }
+  details[open] > summary::after { content: "\2212"; }
+  details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+  details .sub { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  details .body { padding: 0 20px 18px; }
+  .ev { display: inline-block; font: 600 11px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; margin: 2px 0 10px; }
+  .src { color: var(--muted); font-size: 14px; }
+  ol.refs { padding-left: 22px; font-size: 15px; }
+  ol.refs li { margin-bottom: 8px; }
+  .disclose { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 15px; }
+  .disclose p:last-child { margin-bottom: 0; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 28px; } .lede { font-size: 18px; } header { padding-top: 36px; }
+    table { font-size: 14px; }
+  }
+  nav.site { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  nav.site a { color: var(--muted); text-decoration: none; }
+  nav.site a:hover, nav.site a[aria-current] { color: var(--accent); }
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Nest Egg Lab</a>
+    <nav class="site" aria-label="Site"><a href="../research.html">Research</a><a href="../concepts.html">Concepts</a><a href="../library.html">Library</a><a href="../family-office.html">Family statements</a><a href="../kit/README.md">Kit</a></nav>
+    <p class="kicker">Research in progress &middot; Working paper 3</p>
+    <h1>Where Top Wealth Goes: Dynasty Trusts, Charitable Capital and Child Accounts</h1>
+    <p class="lede">A large fortune leaves its founder by one of four routes: to the family, to charitable institutions, directly to other households, or to taxes. This project asks whether the route matters for the whole wealth distribution, holding the amount given fixed.</p>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: research design, December 2026. The model has not been built and there are no results yet. This page describes the question and the plan, so others can comment early.</p>
+    <nav class="toc" aria-label="On this page"><a href="#question">Question</a><a href="#scale">Scale</a><a href="#hypotheses">Hypotheses</a><a href="#approach">Approach</a><a href="#experiments">Experiments</a><a href="#status">Status</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="question">
+    <h2>The question</h2>
+    <p>Models of top wealth usually follow one route out of a founder&rsquo;s hands, inheritance, and treat charitable giving as money that simply leaves the economy. In practice there are four routes:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Route</th><th>Examples</th><th>Who controls it afterwards</th><th>How it reaches people</th></tr></thead>
+      <tbody>
+        <tr><td>Family</td><td>Inheritance, dynasty trusts</td><td>The family</td><td>As wealth, to heirs</td></tr>
+        <tr><td>Charitable capital</td><td>Private foundations, donor-advised funds, university endowments</td><td>The founding family, a board or an institution</td><td>Mostly a share paid out each year, as staff pay, services and grants</td></tr>
+        <tr><td>Direct to households</td><td>Philanthropic deposits into children&rsquo;s accounts; gifts of investments to families</td><td>The recipient</td><td>As wealth the recipient owns</td></tr>
+        <tr><td>Taxes</td><td>Estate, gift, income and capital gains taxes</td><td>Government</td><td>Public spending</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>The question:</strong> holding the total given away fixed, how does the choice of route change wealth shares at the top and bottom, and how long dynasties last?</p>
+  </section>
+
+  <section id="scale">
+    <h2>Why the scale makes it worth asking</h2>
+    <p>Charitable capital is now a very large stock of wealth in its own right:</p>
+    <ul>
+      <li>Private foundations held about $1.87 trillion in financial assets at the end of 2025 (Federal Reserve, Financial Accounts of the United States).</li>
+      <li>College and university endowments held $944 billion in fiscal 2025, and spent $33 billion from them (NACUBO&ndash;Commonfund Study of Endowments).</li>
+      <li>Donor-advised funds held about $326 billion in 2024 (Annual DAF Report 2025). How fast they pay out depends on how the rate is measured.</li>
+    </ul>
+    <p>Americans gave $617 billion in 2025. Of that, about 15% went to human services and about 12% went into foundations rather than directly to programmes (Giving USA 2026).</p>
+    <p>At the same time, a new direct route has opened. Since October 2026, Treasury has opened an investment account for nearly every American child. Philanthropists, through charities, can deposit cash or publicly traded stock into these accounts for whole classes of children. Very few families have claimed the accounts so far.</p>
+  </section>
+
+  <section id="hypotheses">
+    <h2>Hypotheses</h2>
+    <ol>
+      <li><strong>The route matters, not only the amount.</strong> Money that arrives as an asset a household owns moves the wealth distribution. Money that arrives as services mostly does not, even when it is spent well.</li>
+      <li><strong>Charitable capital behaves like a second dynasty sector.</strong> Like a dynasty trust, it is long-lived, largely untaxed and controlled by its founders or their successors. It pays out a share each year rather than the principal.</li>
+      <li><strong>Who receives the payout matters.</strong> Part of what charitable capital pays out each year is wages for the professionals who run it. Whether those wages carry a premium over comparable work elsewhere is an empirical question. The answer decides how much of the payout lands in the upper-middle part of the distribution rather than with the people a charity serves.</li>
+      <li><strong>Take-up limits direct routes.</strong> A deposit only reaches a child whose account is active, so the share of families who claim their accounts shapes what direct giving can do.</li>
+    </ol>
+    <p>These are hypotheses to test, not conclusions. The overhead of charities is a contested measure, and spending on staff is often what makes a programme work.</p>
+  </section>
+
+  <section id="approach">
+    <h2>Approach</h2>
+    <p>The paper adds a layer to the model used in <a href="hidden-dynasties.html">Hidden Dynasties</a> and <a href="basis-and-top-wealth.html">Working paper 2</a>:</p>
+    <ul>
+      <li>a <strong>charitable-capital sector</strong> with its own returns, taxes and payout rules, whose payout is split into staff pay, services (allocated across households by income) and asset grants;</li>
+      <li><strong>giving during life</strong>, not only at death, with a choice of route;</li>
+      <li><strong>children&rsquo;s accounts</strong> that start adults off with a balance, depending on deposits and on whether the account was claimed;</li>
+      <li>the <strong>tax rules on basis</strong> from Working paper 2, which largely decide which route is cheapest for a given family.</li>
+    </ul>
+    <p>The first step is a simple accounting exercise: pass the giving that the existing model already produces through a charitable sector with a range of assumptions, and see where the dollars end up. The full model is built only if that exercise shows the effects are large.</p>
+  </section>
+
+  <section id="experiments">
+    <h2>Planned experiments</h2>
+    <ul>
+      <li>The same total giving, with a share moved from charitable capital to direct deposits into children&rsquo;s accounts.</li>
+      <li>Different payout rules for foundations and donor-advised funds, including deadlines to spend down.</li>
+      <li>A range of assumptions about staff pay and the incidence of services, including none.</li>
+      <li>Children&rsquo;s accounts at today&rsquo;s claim rates compared with full activation.</li>
+      <li>Both ends together: how much of what dynasty trusts do at the top can direct routes undo at the bottom?</li>
+    </ul>
+    <p>Results to report: wealth shares for the bottom half and the top 1%, how closely children&rsquo;s wealth follows their parents&rsquo;, and where each route&rsquo;s dollars end up by income group. Wealth held in family-controlled foundations will be reported both as it is in official statistics and counted with the family that controls it.</p>
+  </section>
+
+  <section id="status">
+    <h2>Status</h2>
+    <p>Design outline done; data sources identified; nothing has been estimated. Comments, data sources on the incidence of philanthropy and on nonprofit pay, and pointers to related work are welcome at <a href="mailto:richard.berk@nestegglab.org">richard.berk@nestegglab.org</a>.</p>
+    <p class="src">Sources for figures: Federal Reserve Z.1 (private foundations&rsquo; total financial assets, 2025); NACUBO&ndash;Commonfund Study of Endowments, FY2025; Donor Advised Fund Research Collaborative, Annual DAF Report 2025; Giving USA 2026, The Annual Report on Philanthropy for the Year 2025; US Treasury and IRS, Trump Accounts guidance (T.D. 10056, September 2026).</p>
+    <div class="disclose">
+      <p><strong>About this page.</strong> A research plan, not findings. Written by Richard Berk, who founded Nest Egg Lab. The lab studies direct gifts of investments to families but does not run a gift programme and recommends no service. Claude, an AI model made by Anthropic, helped research and draft it; the author is responsible for its content. Nothing here is tax or investment advice. &copy; 2026 Nest Egg Lab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="../">Nest Egg Lab</a> · <a href="../research.html">Research</a> · <a href="../concepts.html">Concepts</a> · <a href="../library.html">Library</a> · <a href="mailto:richard.berk@nestegglab.org">Contact</a> · © 2026 Nest Egg Lab · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+</footer>
+</body>
+</html>
