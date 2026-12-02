@@ -23,3 +23,27 @@ for k,(bm,b,g) in data.items():
     pred = gini_from_sigma(sigma_l/sqrt(1-b**2))
     need = sigma_from_gini(g)*sqrt(1-b**2)
     print(f'{k:16s} beta {b:.2f}  predicted Gini {pred:.2f}  observed {g:.2f}  shock s.d. needed {need:.3f} ({need/sigma_l:.2f}x foragers)')
+
+# 3. Regime-dependent shocks: the shared estate also pools shocks.
+# A household's wealth shock is pooled over k households on the share s_E held through the estate:
+#   sigma_lambda(s_E) = sigma_0 * sqrt((1 - s_E) + s_E / k)
+# One parameter per system, s_E (backed out from beta above), now drives BOTH transmission and shock size.
+print('\nRegime-dependent shocks (pooling through the estate), sigma_0 calibrated to foragers')
+for k in [float('inf'), 10, 5]:
+    sE = {kk: 1 - b/beta_P for kk,(bm,b,g) in data.items()}
+    pool = lambda s: (1-s) + (0 if k==float('inf') else s/k)
+    sigma0 = sigma_l / sqrt(pool(sE['hunter-gatherer']))
+    row = []
+    for kk,(bm,b,g) in data.items():
+        sl = sigma0*sqrt(pool(sE[kk]))
+        row.append(f'{kk}: {gini_from_sigma(sl/sqrt(1-b**2)):.2f} (obs {g:.2f})')
+    print(f'  pooling over k={k}: ' + '; '.join(row))
+# share of the observed Gini rise (from foragers) explained, k = inf
+sE = {kk: 1 - b/beta_P for kk,(bm,b,g) in data.items()}
+sigma0 = sigma_l/sqrt(1-sE['hunter-gatherer'])
+for kk in ['pastoral','agricultural']:
+    bm,b,g = data[kk]
+    p_trans = gini_from_sigma(sigma_l/sqrt(1-b**2))
+    p_both  = gini_from_sigma(sigma0*sqrt(1-sE[kk])/sqrt(1-b**2))
+    print(f'{kk}: rise in Gini from foragers explained by transmission alone {(p_trans-0.25)/(g-0.25):.0%}, '
+          f'by transmission plus pooling {(p_both-0.25)/(g-0.25):.0%}')

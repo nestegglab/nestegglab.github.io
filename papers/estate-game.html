@@ -86,7 +86,7 @@
     <p class="kicker">Research in progress &middot; Working paper 4</p>
     <h1>The Estate Game: Band&ndash;Dynasty Equilibrium from Forager Bands to Family Offices</h1>
     <p class="lede">A forager band and a family with a dynasty trust both hold an estate that outlives its members. This paper treats them as two outcomes of the same game, and asks what decides which one a society reaches.</p>
-    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.1, December 2026. Results come from proofs and small simulations with illustrative parameters; nothing has been estimated. Comments are welcome.</p>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.2, December 2026. Results come from proofs and small simulations with illustrative parameters; nothing has been estimated. Comments are welcome.</p>
     <nav class="toc" aria-label="On this page"><a href="#idea">Idea</a><a href="#model">Model</a><a href="#results">Results</a><a href="#dynasty">The dynasty trust</a><a href="#calibration">Calibration</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
   </div>
 </header>
@@ -122,7 +122,7 @@
 
     <h3>The band regime is the long-run outcome, and closed regimes need help to spread</h3>
     <ul>
-      <li>With random deviations at both levels (as in Bowles and Choi), the band regime is where the system spends almost all its time when durability is low. Its share falls as durability and correlation rise, mostly into long unsettled spells rather than a new stable regime. <span class="ev">Simulated</span></li>
+      <li>With random deviations at both levels (as in Bowles and Choi), the band regime is where the system spends almost all its time when durability is low. Its share falls as durability and correlation rise, mostly into long unsettled spells rather than a new stable regime. <span class="ev">Simulated</span> A standard test (Ellison&rsquo;s radius and coradius) confirms that the band regime is the unique long-run outcome everywhere except at the highest durability and shock correlation. <span class="ev">Proven, by computation</span></li>
       <li>On a ring of forty groups, a &ldquo;hearth&rdquo; of closed groups at a rich site never spreads by imitation or migration. It spreads only if durable assets support larger populations and durability is high along the frontier, by a simple condition that predicted every simulated case. <span class="ev">Simulated</span></li>
     </ul>
   </section>
@@ -130,14 +130,15 @@
   <section id="dynasty">
     <h2>Where the dynasty trust fits</h2>
     <p>Bands could punish anyone who refused to share because their wealth could be seen. Durable wealth can be hidden. Once it can, peer punishment fails at high durability: in the simulations, sharing inside groups disappears entirely. Add a sanction from a third party (a trustee, the courts) and sharing inside survives again, split between open bands and closed, <strong>parochial estates</strong>.</p>
-    <p>That is the paper&rsquo;s account of the dynasty trust: an estate shared inside a lineage that beneficiaries can&rsquo;t carve up or sell, closed to everyone else, and held together by law rather than by peers. Inheritance is by descent, so transmission across generations is close to complete by design. <span class="ev">Simulated</span></p>
+    <p>That is the paper&rsquo;s account of the dynasty trust: an estate shared inside a lineage that beneficiaries can&rsquo;t carve up or sell, closed to everyone else, and held together by law rather than by peers. Inheritance is by descent, so transmission across generations is close to complete by design.</p>
+    <p>The thresholds are exact: sharing survives inside a group exactly when the outside sanction exceeds the gain from hiding wealth, net of the group&rsquo;s insurance; without any sanction, peer enforcement fails once wealth is durable enough to hide. <span class="ev">Proven</span></p>
   </section>
 
   <section id="calibration">
     <h2>Calibration so far</h2>
     <ul>
       <li><strong>Foragers.</strong> Using the parent&ndash;child wealth links and Gini coefficients measured across 21 small-scale societies (Borgerhoff Mulder et al., 2009), about 70% of what matters to foragers would be held through open estates, against 30&ndash;40% for herders and farmers.</li>
-      <li><strong>An honest gap.</strong> With shocks calibrated to foragers, the regime switch explains the rise in transmission but not most of the rise in inequality: it predicts a Gini of about 0.26 for farmers against 0.48 observed. Closed regimes must also enlarge wealth shocks, as Bowles and Fochesato (2024) emphasise.</li>
+      <li><strong>Inequality.</strong> Transmission alone explains little of the rise in inequality from foragers to herders and farmers. But a shared estate also pools risk. Letting one estate share per society set both transmission and shock size predicts Gini coefficients of 0.40 for herders (0.42 observed) and 0.36 for farmers (0.48 observed): 87% and 46% of the rise. The remaining farming gap fits Bowles and Fochesato&rsquo;s (2024) account of the plough and early states, which made returns grow with wealth.</li>
       <li><strong>Dynasties.</strong> The <a href="hidden-dynasties.html">Hidden Dynasties</a> model finds that trusts raise the top 1% share by 2.4 points while leaving the economy-wide parent&ndash;child link almost unchanged. That is what a parochial estate confined to the very top would produce.</li>
     </ul>
   </section>
@@ -145,10 +146,9 @@
   <section id="limits">
     <h2>Limits and next steps</h2>
     <ul>
-      <li>The enforcement result is numerical; it still needs a proof.</li>
-      <li>The long-run analysis is by simulation; a formal stochastic-stability analysis should back it.</li>
+      <li>Returns that rise with wealth, to close the remaining gap for farmers.</li>
       <li>Conflict between groups enters as a cost, not as a model of war.</li>
-      <li>The inequality gap needs regime-dependent shocks or returns.</li>
+      <li>The long-run test uses equal-cost mistakes; payoff-weighted mistakes and other network shapes are next.</li>
       <li>All basin shares depend on illustrative parameters. The directions are the findings; the magnitudes are not.</li>
     </ul>
   </section>
