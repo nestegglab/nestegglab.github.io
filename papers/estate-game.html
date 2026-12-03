@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Estate Game (research in progress) · Nest Egg Lab</title>
-<meta name="description" content="Research in progress: band–dynasty equilibrium, a two-level game linking forager bands and dynasty trusts, with proofs, simulations, cross-cultural tests and code.">
+<title>Stewards of the Estate (research in progress) · Nest Egg Lab</title>
+<meta name="description" content="Research in progress: why forager bands and dynasty trusts are the same institution under different conditions, and why coordination, not law or tax, limits family estates.">
 <link rel="canonical" href="https://nestegglab.github.io/papers/estate-game.html">
 <meta name="robots" content="noindex">
 <style>
@@ -84,89 +84,93 @@
     <a class="brand" href="../">Nest Egg Lab</a>
     <nav class="site" aria-label="Site"><a href="../research.html">Research</a><a href="../concepts.html">Concepts</a><a href="../library.html">Library</a><a href="../family-office.html">Family statements</a><a href="../kit/README.md">Kit</a></nav>
     <p class="kicker">Research in progress &middot; Working paper 4</p>
-    <h1>The Estate Game: Band&ndash;Dynasty Equilibrium from Forager Bands to Family Offices</h1>
-    <p class="lede">A forager band and a family with a dynasty trust both hold an estate that outlives its members. This paper treats them as two outcomes of the same game, and asks what decides which one a society reaches.</p>
-    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.4, December 2026. Results come from proofs, small simulations with illustrative parameters, and two passes at a cross-cultural test. Comments are welcome.</p>
-    <nav class="toc" aria-label="On this page"><a href="#idea">Idea</a><a href="#model">Model</a><a href="#results">Results</a><a href="#dynasty">The dynasty trust</a><a href="#enforcer">The enforcer</a><a href="#calibration">Calibration</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
+    <h1>Stewards of the Estate: Visibility, Custody and Sharing from Forager Bands to Family Offices</h1>
+    <p class="lede">A forager band and a family with a dynasty trust both hold an estate that outlives its members. This paper argues they are the same institution under different conditions, and that what limits such estates today is not law or tax but the family work no one is trained or held liable for.</p>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: draft 0.5, December 2026 (earlier drafts were titled &ldquo;The Estate Game&rdquo;). Results come from proofs, small simulations with illustrative parameters, and cross-cultural tests. Comments are welcome.</p>
+    <nav class="toc" aria-label="On this page"><a href="#thesis">Thesis</a><a href="#layers">Three layers</a><a href="#bands">Bands</a><a href="#custody">Custody</a><a href="#coordination">Coordination</a><a href="#state">The state</a><a href="#between">Between groups</a><a href="#next">Where it goes</a><a href="#code">Code</a></nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section id="idea">
-    <h2>The idea</h2>
-    <p>For most of human history, people lived in bands that held their territory, knowledge and partnerships in common. Today, the wealthiest families hold fortunes in dynasty trusts that are meant to last forever. Both are estates held across generations. The <strong>band&ndash;dynasty equilibrium</strong> hypothesis is that keeping such an estate, sharing it and enforcing its rules is each member&rsquo;s best choice when everyone else does the same, and that groups face the same logic in dealing with one another.</p>
-    <p>The paper builds on Bowles and Choi&rsquo;s model of how private property and farming arose (<em>Journal of Political Economy</em>, 2019), which treats sharing and private property as two stable conventions inside a single population. It adds what they leave out: the same game played <strong>between</strong> groups, inheritance, and an application to modern dynasty trusts.</p>
+  <section id="thesis">
+    <h2>Thesis</h2>
+    <p>Human sharing institutions track two things: whether wealth can be seen, and who holds custody of it. The band&rsquo;s estate, held in common, impossible to sell and outliving its members, never disappeared. It survived by acquiring a steward. The state&rsquo;s part is small: it makes the steward trustworthy. What limits these estates today is coordination, the work of getting generations to plan together.</p>
+    <p>Nothing in this account requires human nature to have changed. The same game with the same players gives a band when wealth is visible and a dynasty trust when it is not. <span class="ev">Argued</span></p>
   </section>
 
-  <section id="model">
-    <h2>The model in brief</h2>
-    <p><strong>Inside a group,</strong> members play Bowles and Choi&rsquo;s game over what each produces. &ldquo;Civics&rdquo; share and punish anyone known to refuse; &ldquo;Bourgeois&rdquo; keep what they produce and sometimes contest what others hold.</p>
-    <p><strong>Between groups,</strong> the same game is played one level up, over access to estates in bad years. An open group lets in neighbours who reciprocate; a closed group keeps its estate to itself.</p>
-    <p><strong>The levels are linked.</strong> A group can pool only what its members haven&rsquo;t kept for themselves, and a member keeps a share of the group&rsquo;s insurance only while he shares. Two things drive the outcome: <strong>durability</strong> (how storable, ownable and easy to fence off wealth is) and <strong>shock correlation</strong> (whether neighbours&rsquo; bad years coincide).</p>
-  </section>
-
-  <section id="results">
-    <h2>Results</h2>
-    <h3>Four stable regimes</h3>
+  <section id="layers">
+    <h2>One problem, three layers</h2>
+    <p>Every institution here answers one question: how is a shared thing kept shared when any member could take from it?</p>
     <div class="tbl"><table>
-      <thead><tr><th></th><th>Share inside the group</th><th>Keep private inside</th></tr></thead>
+      <thead><tr><th>Layer</th><th>What it does</th><th>Forager band</th><th>Dynasty trust or family office</th></tr></thead>
       <tbody>
-        <tr><td>Open between groups</td><td><strong>Band&ndash;dynasty equilibrium</strong> (forager bands)</td><td>Propertied network</td></tr>
-        <tr><td>Closed between groups</td><td><strong>Parochial estate</strong> (where the dynasty trust sits)</td><td>Closed property (early farming villages and states)</td></tr>
+        <tr><td>Culture and relationships</td><td>Members hold each other to the rules</td><td>Sharing on demand, ridicule, exclusion</td><td>Family culture, expectations, standing</td></tr>
+        <tr><td>The steward</td><td>Holds custody and information; coordinates</td><td>Elders, weakly</td><td>Trustee, family board, family office head</td></tr>
+        <tr><td>The backstop</td><td>Disciplines the steward; keeps outsiders out</td><td>None needed</td><td>A few fiduciary rules; protection from creditors</td></tr>
       </tbody>
     </table></div>
-    <p>The first three are always stable; the propertied network is stable only when durability and shock correlation are high. <span class="ev">Proven</span></p>
+    <p>The steward is an old role. Roman households had the <em>major domus</em>; the Frankish kings had the mayor of the palace, who in the end took the kingdom. That is the standing risk of the role, and fiduciary law exists to contain it.</p>
+  </section>
 
-    <h3>Durability and correlated shocks shrink the band regime</h3>
-    <p>The two levels reinforce each other: more closed neighbours make private property more attractive inside, and more private property inside makes closing more attractive. Because of this, every starting point that ends in the band regime under higher durability or shock correlation also ends there under lower values. Its basin shrinks steadily, and the basin of closed property grows. <span class="ev">Proven</span></p>
-
-    <h3>The band regime is the long-run outcome, and closed regimes need help to spread</h3>
+  <section id="bands">
+    <h2>Why bands needed no steward</h2>
+    <p>The model starts from Bowles and Choi&rsquo;s game (<em>Journal of Political Economy</em>, 2019), in which members of a group either share what they produce or keep it, and those who share punish those who refuse.</p>
     <ul>
-      <li>With random deviations at both levels (as in Bowles and Choi), the band regime is where the system spends almost all its time when durability is low. Its share falls as durability and correlation rise, mostly into long unsettled spells rather than a new stable regime. <span class="ev">Simulated</span> A standard test (Ellison&rsquo;s radius and coradius) confirms that the band regime is the unique long-run outcome. When mistakes are weighted by the payoff they give up, this holds in every case tested; durability and correlated shocks narrow the margin about fourteenfold but never reverse it. <span class="ev">Proven, by computation</span></li>
-      <li>On a ring of forty groups, a &ldquo;hearth&rdquo; of closed groups at a rich site never spreads by imitation or migration. It spreads only if durable assets support larger populations and durability is high along the frontier, by a simple condition that predicted every simulated case. <span class="ev">Simulated</span></li>
+      <li>With visible wealth, sharing is stable and is the long-run outcome in every case tested. <span class="ev">Proven / Simulated</span></li>
+      <li>As wealth becomes more durable, the set of starting points that end in sharing only shrinks. <span class="ev">Proven</span></li>
+      <li>Once durable wealth can be hidden, peer punishment fails above an exact threshold. <span class="ev">Proven</span></li>
+      <li>Across 1,291 societies, settlement, intensive farming and food storage predict land inheritance, wealth distinctions and social stratification, with controls for how closely societies are related. <span class="ev">Measured</span></li>
     </ul>
   </section>
 
-  <section id="dynasty">
-    <h2>Where the dynasty trust fits</h2>
-    <p>Bands could punish anyone who refused to share because their wealth could be seen. Durable wealth can be hidden. Once it can, peer punishment fails at high durability: in the simulations, sharing inside groups disappears entirely. Add a sanction from a third party (a trustee, the courts) and sharing inside survives again, split between open bands and closed, <strong>parochial estates</strong>.</p>
-    <p>That is the paper&rsquo;s account of the dynasty trust: an estate shared inside a lineage that beneficiaries can&rsquo;t carve up or sell, closed to everyone else, and held together by law rather than by peers. Inheritance is by descent, so transmission across generations is close to complete by design.</p>
-    <p>The thresholds are exact: sharing survives inside a group exactly when the outside sanction exceeds the gain from hiding wealth, net of the group&rsquo;s insurance; without any sanction, peer enforcement fails once wealth is durable enough to hide. <span class="ev">Proven</span></p>
+  <section id="custody">
+    <h2>What the steward solves: custody</h2>
+    <p>A trust does not mainly stop members taking by punishing them. It removes the opportunity: title and information sit with the steward, so beneficiaries cannot hide or carve up what they do not hold. That restores the condition under which sharing works, however durable the wealth. The question becomes who watches the steward.</p>
+    <p>The answer is mostly not the state. The author&rsquo;s observation from practice is that stewards work in a small professional world with a long selection, that outright fraud is rare, and that many act more like family doctors than salespeople. Economics has a model for such agents: Arrow (1963) argued that professions arise where clients cannot judge the work, so ethics and reputation stand in for contract. Harrington&rsquo;s interviews with wealth managers describe a profession built on personal trust. <span class="ev">Argued</span> This account still needs checking against systematic evidence.</p>
   </section>
 
-  <section id="enforcer">
-    <h2>The enforcer as a player</h2>
-    <p>An enforcer, whether a chief, a state or a court system, chooses what to enforce to maximise its revenue. It earns from taxing private, durable, measurable wealth, and from fees paid by groups that want their estates protected. When wealth is not durable, it does nothing and bands persist. When wealth is durable and its income comes from taxing households, it dismantles shared estates and every simulated society ends in private property. When a few families pay it to protect their estates, it does that instead, and sharing survives inside those estates. <strong>Who pays the enforcer decides the regime.</strong> The thresholds are exact: the enforcer protects shared estates rather than dismantling them only when the fees on offer exceed its tax take by more than the difference in enforcement cost. As wealth becomes more durable, dismantling a shared estate gets cheaper and protecting one gets dearer, so the price of protection rises. <span class="ev">Proven</span> The dynasty trust is the second case: the state selling estate protection, through trust law, to those who can pay for it, while taxing everyone else&rsquo;s private wealth. <span class="ev">Simulated</span></p>
+  <section id="coordination">
+    <h2>What the steward leaves undone: coordination</h2>
+    <p>A steward has two tasks. <strong>Custody</strong> (title, investing, tax, records) is measurable and is what the law polices. <strong>Coordination</strong> (getting generations to plan together, making the money mean something to those it is for) is neither.</p>
+    <p>In the model, a steward who cares only about the family still under-supplies coordination when liability attaches to custody alone, or when training is mostly in custody. No bad faith is needed. <span class="ev">Proven</span></p>
+    <div class="tbl"><table>
+      <thead><tr><th>Steward</th><th>Custody effort</th><th>Coordination effort</th></tr></thead>
+      <tbody>
+        <tr><td>Fully motivated, no liability (the family&rsquo;s optimum)</td><td>0.71</td><td>0.71</td></tr>
+        <tr><td>With liability for custody only</td><td>1.31</td><td>0.48</td></tr>
+        <tr><td>Trained twice as well in custody</td><td>1.76</td><td>0.29</td></tr>
+        <tr><td>Liability and custody-heavy training together</td><td>3.00</td><td>0.00</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Illustrative parameters; the directions are the result.</p>
+    <p><strong>Coordination substitutes for law.</strong> Coordination makes good standing in the family worth something, and in the model that does the same job as a court sanction. The more durable the wealth, the more coordination an estate needs to hold together without courts. A fully motivated steward supplies enough at every level of durability; one trained mainly in custody and exposed to custody liability supplies none. <span class="ev">Proven</span></p>
+    <p>This may bear on a result in <a href="hidden-dynasties.html">Hidden Dynasties</a>: founders valued a dollar left in trust at about 1.38 times a dollar bequeathed directly, more than tax savings explain. Stewardship may be part of what that number measures. <span class="ev">Argued</span></p>
   </section>
 
-  <section id="calibration">
-    <h2>Calibration so far</h2>
+  <section id="state">
+    <h2>The state&rsquo;s small part</h2>
+    <p>When the enforcer is modelled as a revenue-seeking player, it protects shared estates only when the fees on offer exceed its tax take from private wealth by more than the difference in enforcement cost. As wealth becomes more durable, dismantling a shared estate gets cheaper and protecting one dearer. <span class="ev">Proven</span> On the steward reading, what the state supplies is narrow: it makes the steward&rsquo;s title and duties credible and keeps creditors out. That is why only a few laws matter in practice.</p>
+  </section>
+
+  <section id="between">
+    <h2>Between groups: an open question</h2>
+    <p>The paper began from the idea that keeping an estate open to neighbours pays when neighbours do the same. The theory holds: the model has four stable regimes, and the two levels reinforce each other. The evidence does not yet. Two passes at cross-cultural data (D-PLACE; 1,291 and 186 societies) found no link between stand-ins for shared bad years and sharing, trade or war between groups. <span class="ev">Not supported</span> A proper test needs climate records for each society&rsquo;s location.</p>
+    <p>The data are licensed CC BY-NC 4.0 (D-PLACE; Kirby et al., 2016), and results derived from them carry the same licence.</p>
+  </section>
+
+  <section id="next">
+    <h2>Where this could go</h2>
+    <p>Three directions follow from the model. They are possibilities, not forecasts.</p>
+    <ol>
+      <li><strong>More of the same.</strong> Stewardship stays a service for the very wealthy, and their estates keep compounding.</li>
+      <li><strong>Universal estates.</strong> The state gives everyone a locked estate with itself as steward. A child account is this in miniature. It supplies custody and no coordination (see <a href="where-top-wealth-goes.html">Working paper 3</a>).</li>
+      <li><strong>Stewardship gets cheap.</strong> If custody is largely solved and coordination is the scarce part, tools that keep a family&rsquo;s records visible to its members and help generations plan together supply what the model says is missing: something like primary care for family wealth. Open standards for such tools are the subject of the lab&rsquo;s <a href="../family-office.html">family statements work</a>.</li>
+    </ol>
+    <h3>What would change our minds</h3>
     <ul>
-      <li><strong>Foragers.</strong> Using the parent&ndash;child wealth links and Gini coefficients measured across 21 small-scale societies (Borgerhoff Mulder et al., 2009), about 70% of what matters to foragers would be held through open estates, against 30&ndash;40% for herders and farmers.</li>
-      <li><strong>Inequality.</strong> Transmission alone explains little of the rise in inequality from foragers to herders and farmers. But a shared estate also pools risk. Letting one estate share per society set both transmission and shock size predicts Gini coefficients of 0.40 for herders (0.42 observed) and 0.36 for farmers (0.48 observed): 87% and 46% of the rise. The remaining farming gap fits Bowles and Fochesato&rsquo;s (2024) account of the plough and early states, which made returns grow with wealth: closing it takes a return that raises effective persistence from 0.36 to about 0.74.</li>
-      <li><strong>Dynasties.</strong> The <a href="hidden-dynasties.html">Hidden Dynasties</a> model finds that trusts raise the top 1% share by 2.4 points while leaving the economy-wide parent&ndash;child link almost unchanged. That is what a parochial estate confined to the very top would produce.</li>
-    </ul>
-  </section>
-
-  <section id="evidence">
-    <h2>Cross-cultural tests</h2>
-    <p>Using the D-PLACE versions of the Ethnographic Atlas (1,291 societies) and the Standard Cross-Cultural Sample (186), with controls for region and language family:</p>
-    <ul>
-      <li><strong>Durability and inheritance: supported.</strong> Settled societies are 26&ndash;55 points more likely to pass land down, and intensive farming adds 16&ndash;20 points. Food storage goes with social stratification. These results are robust to region and language-family controls.</li>
-      <li><strong>Shared shocks and openness between groups: not supported.</strong> Famine and disaster threat show no robust link to sharing, trade or war between groups. These are weak stand-ins for whether neighbours&rsquo; bad years coincide, so the link is untested rather than refuted.</li>
-      <li><strong>Enforcement: not supported as first stated, and the pattern led to the revision above.</strong> Where states rule intensive farmers, land goes to children rather than lineages, which is consistent with a tax-seeking enforcer that dismantles shared estates. The pattern is significant without controls but not with region or family controls.</li>
-    </ul>
-    <p><strong>Second pass.</strong> The tests were rerun with phylogenetic regressions, which weight societies by how closely their languages are related, and with a better stand-in for shared bad years: how different each society&rsquo;s environment is from its neighbours&rsquo;. The durability results got stronger (settlement, intensive farming and storage predict land inheritance, wealth distinctions and stratification, all p &lt; 0.001). The between-group results stayed null, and the state-and-lineage pattern did not survive. After two passes, the between-group mechanism has no empirical support in these data. Either the stand-ins are too coarse or the mechanism is weak.</p>
-    <p>The data are licensed CC BY-NC 4.0 (D-PLACE; Kirby et al., 2016). Any results derived from them carry the same licence.</p>
-  </section>
-
-  <section id="limits">
-    <h2>Limits and next steps</h2>
-    <ul>
-      <li>Where the wealth-dependent return comes from (land, draft animals, the rents of early states).</li>
-      <li>Conflict between groups enters as a cost, not as a model of war.</li>
-      <li>A real measure of whether neighbours&rsquo; bad years coincide, from climate time series. Until then the between-group mechanism is theory without evidence.</li>
-      <li>All basin shares depend on illustrative parameters. The directions are the findings; the magnitudes are not.</li>
+      <li>Evidence that trustee misconduct, not under-coordination, is the main failure of family trusts.</li>
+      <li>Evidence that families who coordinate more do no better at holding estates together.</li>
+      <li>A between-group test with real climate records that again finds nothing.</li>
     </ul>
   </section>
 
@@ -179,12 +183,15 @@
       <li>Borgerhoff Mulder, M., S. Bowles, T. Hertz, et al. (2009). Intergenerational wealth transmission and the dynamics of inequality in small-scale societies. <em>Science</em> 326: 682&ndash;688.</li>
       <li>Bowles, S., J.-K. Choi and A. Hopfensitz (2003). The co-evolution of individual behaviors and social institutions. <em>Journal of Theoretical Biology</em> 223: 135&ndash;147.</li>
       <li>Sitkoff, R. H., and M. Schanzenbach (2005). Jurisdictional competition for trust funds. <em>Yale Law Journal</em> 115: 356.</li>
+      <li>Arrow, K. J. (1963). Uncertainty and the welfare economics of medical care. <em>American Economic Review</em> 53(5): 941&ndash;973.</li>
+      <li>Holmstr&ouml;m, B., and P. Milgrom (1991). Multitask principal&ndash;agent analyses. <em>Journal of Law, Economics, and Organization</em> 7: 24&ndash;52.</li>
+      <li>Harrington, B. (2016). <em>Capital without Borders: Wealth Managers and the One Percent</em>. Harvard University Press.</li>
       <li>Kirby, K. R., et al. (2016). D-PLACE: a global database of cultural, linguistic and environmental diversity. <em>PLoS ONE</em> 11(7): e0158391.</li>
       <li>Blume, L. E. (1993). The statistical mechanics of strategic interaction. <em>Games and Economic Behavior</em> 5: 387&ndash;424.</li>
       <li>Scott, J. C. (2017). <em>Against the Grain: A Deep History of the Earliest States</em>. Yale University Press.</li>
     </ol>
     <div class="disclose">
-      <p><strong>About this page.</strong> Research in progress, not findings. The band&ndash;dynasty equilibrium hypothesis is Richard Berk&rsquo;s. Claude, an AI model made by Anthropic, helped develop the model, wrote and ran the simulations under the author&rsquo;s direction, and helped draft this page; the author is responsible for its content. &copy; 2026 Nest Egg Lab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p><strong>About this page.</strong> Research in progress, not findings. The author founded Later Plans LLC, which is building a family coordination service; this paper states a mechanism and takes no position on who should supply it. The band&ndash;dynasty equilibrium hypothesis is Richard Berk&rsquo;s. Claude, an AI model made by Anthropic, helped develop the model, wrote and ran the simulations under the author&rsquo;s direction, and helped draft this page; the author is responsible for its content. &copy; 2026 Nest Egg Lab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     </div>
   </section>
 </main>

@@ -1,6 +1,6 @@
 # The Estate Game: simulation code
 
-Code behind the model section of Nest Egg Lab Working Paper 4, "The Estate Game: Band–Dynasty Equilibrium from Forager Bands to Family Offices" (research in progress). Python 3 with NumPy; `prop4.py` also uses SymPy and SciPy.
+Code behind the model section of Nest Egg Lab Working Paper 4, "Stewards of the Estate" (earlier drafts: "The Estate Game") (research in progress). Python 3 with NumPy; `prop4.py` also uses SymPy and SciPy.
 
 | File | What it does |
 |---|---|
@@ -11,6 +11,7 @@ Code behind the model section of Nest Egg Lab Working Paper 4, "The Estate Game:
 | `radius_logit.py` | The same test with payoff-weighted (logit) mistakes. |
 | `enforcer.py` | The enforcer as a revenue-seeking player choosing what to enforce. |
 | `enforcer_proof.py` | Proposition 5: the enforcer's thresholds in closed form, checked against simulation. |
+| `steward.py` | The steward as a motivated professional with two tasks (custody, coordination), linked to the estate game. |
 | `netsim.py` | Forty groups on a ring with migration; whether a closed "hearth" spreads, with and without a demographic advantage. |
 | `stochsim.py` | Finite groups with logit (idiosyncratic) choice at both levels; long-run share of time in each regime. |
 | `hiding.py` | Extension: durable wealth can be hidden from peers; a third party (trustee, courts) adds a sanction. |
