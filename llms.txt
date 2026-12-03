@@ -13,7 +13,7 @@ Drafts marked "draft" or "for review" have not been reviewed outside the lab. No
 - [Hidden Dynasties](https://nestegglab.github.io/papers/hidden-dynasties.html): working paper modelling how dynasty trusts affect the top wealth share (DOI 10.5281/zenodo.23887180; code at https://github.com/nestegglab/hidden-dynasties)
 - [Locked In](https://nestegglab.github.io/papers/basis-and-top-wealth.html): research in progress (design only, no results) on capital gains basis, step-up at death and top wealth
 - [Where Top Wealth Goes](https://nestegglab.github.io/papers/where-top-wealth-goes.html): research in progress (design only, no results) on routing top wealth through families, charitable capital, child accounts and taxes
-- [Stewards of the Estate](https://nestegglab.github.io/papers/estate-game.html): research in progress (proofs, illustrative simulations, cross-cultural tests) on why forager bands and dynasty trusts are one institution and why coordination limits family estates; earlier drafts titled "The Estate Game"; code at https://nestegglab.github.io/papers/estate-game-code/README.md
+- [The Estate Game](https://nestegglab.github.io/papers/estate-game.html): research in progress (proofs, illustrative simulations, cross-cultural tests): sharing and private property as two equilibria of one game, decided by the visibility of wealth; a dynasty trust rebuilds sharing for one family; code at https://nestegglab.github.io/papers/estate-game-code/README.md
 
 ## Family statements and forms (drafts for review)
 

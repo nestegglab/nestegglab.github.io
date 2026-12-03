@@ -1,6 +1,6 @@
 # The Estate Game: simulation code
 
-Code behind the model section of Nest Egg Lab Working Paper 4, "Stewards of the Estate" (earlier drafts: "The Estate Game") (research in progress). Python 3 with NumPy; `prop4.py` also uses SymPy and SciPy.
+Code behind the model section of Nest Egg Lab Working Paper 4, "The Estate Game: Visibility, Custody and the Band–Dynasty Equilibrium" (research in progress). Python 3 with NumPy; `prop4.py` also uses SymPy and SciPy.
 
 | File | What it does |
 |---|---|
