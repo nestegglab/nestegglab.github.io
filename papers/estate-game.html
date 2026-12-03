@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Estate Game (research in progress) · Nest Egg Lab</title>
-<meta name="description" content="Research in progress: band–dynasty equilibrium, a two-level game linking forager bands and dynasty trusts, with proofs, simulations, a cross-cultural test and code.">
+<meta name="description" content="Research in progress: band–dynasty equilibrium, a two-level game linking forager bands and dynasty trusts, with proofs, simulations, cross-cultural tests and code.">
 <link rel="canonical" href="https://nestegglab.github.io/papers/estate-game.html">
 <meta name="robots" content="noindex">
 <style>
@@ -86,7 +86,7 @@
     <p class="kicker">Research in progress &middot; Working paper 4</p>
     <h1>The Estate Game: Band&ndash;Dynasty Equilibrium from Forager Bands to Family Offices</h1>
     <p class="lede">A forager band and a family with a dynasty trust both hold an estate that outlives its members. This paper treats them as two outcomes of the same game, and asks what decides which one a society reaches.</p>
-    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.3, December 2026. Results come from proofs, small simulations with illustrative parameters, and a first cross-cultural test. Comments are welcome.</p>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.4, December 2026. Results come from proofs, small simulations with illustrative parameters, and two passes at a cross-cultural test. Comments are welcome.</p>
     <nav class="toc" aria-label="On this page"><a href="#idea">Idea</a><a href="#model">Model</a><a href="#results">Results</a><a href="#dynasty">The dynasty trust</a><a href="#enforcer">The enforcer</a><a href="#calibration">Calibration</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
   </div>
 </header>
@@ -136,7 +136,7 @@
 
   <section id="enforcer">
     <h2>The enforcer as a player</h2>
-    <p>An enforcer, whether a chief, a state or a court system, chooses what to enforce to maximise its revenue. It earns from taxing private, durable, measurable wealth, and from fees paid by groups that want their estates protected. When wealth is not durable, it does nothing and bands persist. When wealth is durable and its income comes from taxing households, it dismantles shared estates and every simulated society ends in private property. When a few families pay it to protect their estates, it does that instead, and sharing survives inside those estates. <strong>Who pays the enforcer decides the regime.</strong> The dynasty trust is the second case: the state selling estate protection, through trust law, to those who can pay for it, while taxing everyone else&rsquo;s private wealth. <span class="ev">Simulated</span></p>
+    <p>An enforcer, whether a chief, a state or a court system, chooses what to enforce to maximise its revenue. It earns from taxing private, durable, measurable wealth, and from fees paid by groups that want their estates protected. When wealth is not durable, it does nothing and bands persist. When wealth is durable and its income comes from taxing households, it dismantles shared estates and every simulated society ends in private property. When a few families pay it to protect their estates, it does that instead, and sharing survives inside those estates. <strong>Who pays the enforcer decides the regime.</strong> The thresholds are exact: the enforcer protects shared estates rather than dismantling them only when the fees on offer exceed its tax take by more than the difference in enforcement cost. As wealth becomes more durable, dismantling a shared estate gets cheaper and protecting one gets dearer, so the price of protection rises. <span class="ev">Proven</span> The dynasty trust is the second case: the state selling estate protection, through trust law, to those who can pay for it, while taxing everyone else&rsquo;s private wealth. <span class="ev">Simulated</span></p>
   </section>
 
   <section id="calibration">
@@ -149,13 +149,14 @@
   </section>
 
   <section id="evidence">
-    <h2>First cross-cultural test</h2>
+    <h2>Cross-cultural tests</h2>
     <p>Using the D-PLACE versions of the Ethnographic Atlas (1,291 societies) and the Standard Cross-Cultural Sample (186), with controls for region and language family:</p>
     <ul>
       <li><strong>Durability and inheritance: supported.</strong> Settled societies are 26&ndash;55 points more likely to pass land down, and intensive farming adds 16&ndash;20 points. Food storage goes with social stratification. These results are robust to region and language-family controls.</li>
       <li><strong>Shared shocks and openness between groups: not supported.</strong> Famine and disaster threat show no robust link to sharing, trade or war between groups. These are weak stand-ins for whether neighbours&rsquo; bad years coincide, so the link is untested rather than refuted.</li>
       <li><strong>Enforcement: not supported as first stated, and the pattern led to the revision above.</strong> Where states rule intensive farmers, land goes to children rather than lineages, which is consistent with a tax-seeking enforcer that dismantles shared estates. The pattern is significant without controls but not with region or family controls.</li>
     </ul>
+    <p><strong>Second pass.</strong> The tests were rerun with phylogenetic regressions, which weight societies by how closely their languages are related, and with a better stand-in for shared bad years: how different each society&rsquo;s environment is from its neighbours&rsquo;. The durability results got stronger (settlement, intensive farming and storage predict land inheritance, wealth distinctions and stratification, all p &lt; 0.001). The between-group results stayed null, and the state-and-lineage pattern did not survive. After two passes, the between-group mechanism has no empirical support in these data. Either the stand-ins are too coarse or the mechanism is weak.</p>
     <p>The data are licensed CC BY-NC 4.0 (D-PLACE; Kirby et al., 2016). Any results derived from them carry the same licence.</p>
   </section>
 
@@ -164,9 +165,7 @@
     <ul>
       <li>Where the wealth-dependent return comes from (land, draft animals, the rents of early states).</li>
       <li>Conflict between groups enters as a cost, not as a model of war.</li>
-      <li>A real measure of whether neighbours&rsquo; bad years coincide, from climate time series.</li>
-      <li>Phylogenetic methods for related societies, in place of fixed effects.</li>
-      <li>Formal results for the enforcer&rsquo;s choice.</li>
+      <li>A real measure of whether neighbours&rsquo; bad years coincide, from climate time series. Until then the between-group mechanism is theory without evidence.</li>
       <li>All basin shares depend on illustrative parameters. The directions are the findings; the magnitudes are not.</li>
     </ul>
   </section>

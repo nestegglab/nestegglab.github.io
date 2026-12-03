@@ -1,0 +1,20 @@
+test,outcome,term,n,pagel_lambda,coef,se,p
+T1 durability,land_inherited,settled,825,0.59,0.379,0.032,0.0
+T1 durability,land_inherited,intensive,825,0.59,0.17,0.029,0.0
+T1 durability,wealth_dist,settled,1078,0.63,0.062,0.039,0.112
+T1 durability,wealth_dist,intensive,1078,0.63,0.174,0.037,0.0
+T1 durability,stratified,storage,182,0.68,0.313,0.079,0.0
+T1 durability,private_prop,storage,83,0.46,-0.156,0.12,0.198
+T2 uncorrelated shocks,trade_food,env_dissim_z,135,0.02,-0.036,0.041,0.374
+T2 uncorrelated shocks,trade_food,unpredictable_z,135,0.02,0.054,0.043,0.209
+T2 uncorrelated shocks,share_between,env_dissim_z,60,1.0,-0.011,0.053,0.836
+T2 uncorrelated shocks,share_between,unpredictable_z,60,1.0,0.047,0.065,0.475
+T2 uncorrelated shocks,share_scope,env_dissim_z,60,0.0,-0.185,0.224,0.412
+T2 uncorrelated shocks,share_scope,unpredictable_z,60,0.0,0.148,0.252,0.558
+T2 uncorrelated shocks,ext_war,env_dissim_z,117,0.36,-0.832,0.591,0.162
+T2 uncorrelated shocks,ext_war,unpredictable_z,117,0.36,0.237,0.625,0.705
+T2 uncorrelated shocks,hostility,env_dissim_z,55,0.0,-0.059,0.138,0.67
+T2 uncorrelated shocks,hostility,unpredictable_z,55,0.0,-0.169,0.143,0.245
+T3 enforcer,land_lineage,intensive_x_state,582,0.55,-0.05,0.072,0.482
+T3 enforcer,land_lineage,state,582,0.55,0.033,0.052,0.528
+T3 enforcer,storage_shared,state,144,0.0,0.065,0.046,0.154
