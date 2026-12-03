@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Estate Game (research in progress) · Nest Egg Lab</title>
-<meta name="description" content="Research in progress: band–dynasty equilibrium, a two-level game linking forager bands and dynasty trusts, with proofs, simulations and code.">
+<meta name="description" content="Research in progress: band–dynasty equilibrium, a two-level game linking forager bands and dynasty trusts, with proofs, simulations, a cross-cultural test and code.">
 <link rel="canonical" href="https://nestegglab.github.io/papers/estate-game.html">
 <meta name="robots" content="noindex">
 <style>
@@ -86,8 +86,8 @@
     <p class="kicker">Research in progress &middot; Working paper 4</p>
     <h1>The Estate Game: Band&ndash;Dynasty Equilibrium from Forager Bands to Family Offices</h1>
     <p class="lede">A forager band and a family with a dynasty trust both hold an estate that outlives its members. This paper treats them as two outcomes of the same game, and asks what decides which one a society reaches.</p>
-    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.2, December 2026. Results come from proofs and small simulations with illustrative parameters; nothing has been estimated. Comments are welcome.</p>
-    <nav class="toc" aria-label="On this page"><a href="#idea">Idea</a><a href="#model">Model</a><a href="#results">Results</a><a href="#dynasty">The dynasty trust</a><a href="#calibration">Calibration</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: model section, draft 0.3, December 2026. Results come from proofs, small simulations with illustrative parameters, and a first cross-cultural test. Comments are welcome.</p>
+    <nav class="toc" aria-label="On this page"><a href="#idea">Idea</a><a href="#model">Model</a><a href="#results">Results</a><a href="#dynasty">The dynasty trust</a><a href="#enforcer">The enforcer</a><a href="#calibration">Calibration</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#code">Code</a></nav>
   </div>
 </header>
 
@@ -122,7 +122,7 @@
 
     <h3>The band regime is the long-run outcome, and closed regimes need help to spread</h3>
     <ul>
-      <li>With random deviations at both levels (as in Bowles and Choi), the band regime is where the system spends almost all its time when durability is low. Its share falls as durability and correlation rise, mostly into long unsettled spells rather than a new stable regime. <span class="ev">Simulated</span> A standard test (Ellison&rsquo;s radius and coradius) confirms that the band regime is the unique long-run outcome everywhere except at the highest durability and shock correlation. <span class="ev">Proven, by computation</span></li>
+      <li>With random deviations at both levels (as in Bowles and Choi), the band regime is where the system spends almost all its time when durability is low. Its share falls as durability and correlation rise, mostly into long unsettled spells rather than a new stable regime. <span class="ev">Simulated</span> A standard test (Ellison&rsquo;s radius and coradius) confirms that the band regime is the unique long-run outcome. When mistakes are weighted by the payoff they give up, this holds in every case tested; durability and correlated shocks narrow the margin about fourteenfold but never reverse it. <span class="ev">Proven, by computation</span></li>
       <li>On a ring of forty groups, a &ldquo;hearth&rdquo; of closed groups at a rich site never spreads by imitation or migration. It spreads only if durable assets support larger populations and durability is high along the frontier, by a simple condition that predicted every simulated case. <span class="ev">Simulated</span></li>
     </ul>
   </section>
@@ -134,21 +134,39 @@
     <p>The thresholds are exact: sharing survives inside a group exactly when the outside sanction exceeds the gain from hiding wealth, net of the group&rsquo;s insurance; without any sanction, peer enforcement fails once wealth is durable enough to hide. <span class="ev">Proven</span></p>
   </section>
 
+  <section id="enforcer">
+    <h2>The enforcer as a player</h2>
+    <p>An enforcer, whether a chief, a state or a court system, chooses what to enforce to maximise its revenue. It earns from taxing private, durable, measurable wealth, and from fees paid by groups that want their estates protected. When wealth is not durable, it does nothing and bands persist. When wealth is durable and its income comes from taxing households, it dismantles shared estates and every simulated society ends in private property. When a few families pay it to protect their estates, it does that instead, and sharing survives inside those estates. <strong>Who pays the enforcer decides the regime.</strong> The dynasty trust is the second case: the state selling estate protection, through trust law, to those who can pay for it, while taxing everyone else&rsquo;s private wealth. <span class="ev">Simulated</span></p>
+  </section>
+
   <section id="calibration">
     <h2>Calibration so far</h2>
     <ul>
       <li><strong>Foragers.</strong> Using the parent&ndash;child wealth links and Gini coefficients measured across 21 small-scale societies (Borgerhoff Mulder et al., 2009), about 70% of what matters to foragers would be held through open estates, against 30&ndash;40% for herders and farmers.</li>
-      <li><strong>Inequality.</strong> Transmission alone explains little of the rise in inequality from foragers to herders and farmers. But a shared estate also pools risk. Letting one estate share per society set both transmission and shock size predicts Gini coefficients of 0.40 for herders (0.42 observed) and 0.36 for farmers (0.48 observed): 87% and 46% of the rise. The remaining farming gap fits Bowles and Fochesato&rsquo;s (2024) account of the plough and early states, which made returns grow with wealth.</li>
+      <li><strong>Inequality.</strong> Transmission alone explains little of the rise in inequality from foragers to herders and farmers. But a shared estate also pools risk. Letting one estate share per society set both transmission and shock size predicts Gini coefficients of 0.40 for herders (0.42 observed) and 0.36 for farmers (0.48 observed): 87% and 46% of the rise. The remaining farming gap fits Bowles and Fochesato&rsquo;s (2024) account of the plough and early states, which made returns grow with wealth: closing it takes a return that raises effective persistence from 0.36 to about 0.74.</li>
       <li><strong>Dynasties.</strong> The <a href="hidden-dynasties.html">Hidden Dynasties</a> model finds that trusts raise the top 1% share by 2.4 points while leaving the economy-wide parent&ndash;child link almost unchanged. That is what a parochial estate confined to the very top would produce.</li>
     </ul>
+  </section>
+
+  <section id="evidence">
+    <h2>First cross-cultural test</h2>
+    <p>Using the D-PLACE versions of the Ethnographic Atlas (1,291 societies) and the Standard Cross-Cultural Sample (186), with controls for region and language family:</p>
+    <ul>
+      <li><strong>Durability and inheritance: supported.</strong> Settled societies are 26&ndash;55 points more likely to pass land down, and intensive farming adds 16&ndash;20 points. Food storage goes with social stratification. These results are robust to region and language-family controls.</li>
+      <li><strong>Shared shocks and openness between groups: not supported.</strong> Famine and disaster threat show no robust link to sharing, trade or war between groups. These are weak stand-ins for whether neighbours&rsquo; bad years coincide, so the link is untested rather than refuted.</li>
+      <li><strong>Enforcement: not supported as first stated, and the pattern led to the revision above.</strong> Where states rule intensive farmers, land goes to children rather than lineages, which is consistent with a tax-seeking enforcer that dismantles shared estates. The pattern is significant without controls but not with region or family controls.</li>
+    </ul>
+    <p>The data are licensed CC BY-NC 4.0 (D-PLACE; Kirby et al., 2016). Any results derived from them carry the same licence.</p>
   </section>
 
   <section id="limits">
     <h2>Limits and next steps</h2>
     <ul>
-      <li>Returns that rise with wealth, to close the remaining gap for farmers.</li>
+      <li>Where the wealth-dependent return comes from (land, draft animals, the rents of early states).</li>
       <li>Conflict between groups enters as a cost, not as a model of war.</li>
-      <li>The long-run test uses equal-cost mistakes; payoff-weighted mistakes and other network shapes are next.</li>
+      <li>A real measure of whether neighbours&rsquo; bad years coincide, from climate time series.</li>
+      <li>Phylogenetic methods for related societies, in place of fixed effects.</li>
+      <li>Formal results for the enforcer&rsquo;s choice.</li>
       <li>All basin shares depend on illustrative parameters. The directions are the findings; the magnitudes are not.</li>
     </ul>
   </section>
@@ -162,6 +180,9 @@
       <li>Borgerhoff Mulder, M., S. Bowles, T. Hertz, et al. (2009). Intergenerational wealth transmission and the dynamics of inequality in small-scale societies. <em>Science</em> 326: 682&ndash;688.</li>
       <li>Bowles, S., J.-K. Choi and A. Hopfensitz (2003). The co-evolution of individual behaviors and social institutions. <em>Journal of Theoretical Biology</em> 223: 135&ndash;147.</li>
       <li>Sitkoff, R. H., and M. Schanzenbach (2005). Jurisdictional competition for trust funds. <em>Yale Law Journal</em> 115: 356.</li>
+      <li>Kirby, K. R., et al. (2016). D-PLACE: a global database of cultural, linguistic and environmental diversity. <em>PLoS ONE</em> 11(7): e0158391.</li>
+      <li>Blume, L. E. (1993). The statistical mechanics of strategic interaction. <em>Games and Economic Behavior</em> 5: 387&ndash;424.</li>
+      <li>Scott, J. C. (2017). <em>Against the Grain: A Deep History of the Earliest States</em>. Yale University Press.</li>
     </ol>
     <div class="disclose">
       <p><strong>About this page.</strong> Research in progress, not findings. The band&ndash;dynasty equilibrium hypothesis is Richard Berk&rsquo;s. Claude, an AI model made by Anthropic, helped develop the model, wrote and ran the simulations under the author&rsquo;s direction, and helped draft this page; the author is responsible for its content. &copy; 2026 Nest Egg Lab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

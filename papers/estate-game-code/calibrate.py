@@ -47,3 +47,14 @@ for kk in ['pastoral','agricultural']:
     p_both  = gini_from_sigma(sigma0*sqrt(1-sE[kk])/sqrt(1-b**2))
     print(f'{kk}: rise in Gini from foragers explained by transmission alone {(p_trans-0.25)/(g-0.25):.0%}, '
           f'by transmission plus pooling {(p_both-0.25)/(g-0.25):.0%}')
+
+# 4. Returns that rise with wealth (Bowles and Fochesato: land-limited technology, proto-states).
+# If richer households earn higher returns, log wealth follows w' = (beta + gamma) w + shock.
+# How large must gamma be, on top of transmission and pooling, to match the observed Gini?
+from scipy.optimize import brentq
+print('\nReturns rising with wealth needed to close the remaining gap (with pooling, k large)')
+for kk in ['horticultural','pastoral','agricultural']:
+    bm,b,g = data[kk]
+    sl = sigma0*sqrt(1-sE[kk])
+    gam = brentq(lambda x: gini_from_sigma(sl/sqrt(1-(b+x)**2)) - g, -b+0.001, 0.98-b)
+    print(f'{kk}: gamma = {gam:.2f}  (effective persistence {b+gam:.2f} vs measured transmission {b:.2f})')
