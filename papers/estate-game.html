@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Estate Game (research in progress) · Nest Egg Lab</title>
-<meta name="description" content="Research in progress: sharing and private property as two equilibria of one game; visibility of wealth decides between them; a dynasty trust rebuilds sharing for one family.">
+<meta name="description" content="Research in progress: sharing and private property as two equilibria of one game; visibility of wealth decides between them; how much of the sharing equilibrium a dynasty trust rebuilds depends on its terms.">
 <link rel="canonical" href="https://nestegglab.github.io/papers/estate-game.html">
 <meta name="robots" content="noindex">
 <style>
@@ -85,8 +85,8 @@
     <nav class="site" aria-label="Site"><a href="../research.html">Research</a><a href="../concepts.html">Concepts</a><a href="../library.html">Library</a><a href="../family-office.html">Family statements</a><a href="../kit/README.md">Kit</a></nav>
     <p class="kicker">Research in progress &middot; Working paper 4</p>
     <h1>The Estate Game: Visibility, Custody and the Band&ndash;Dynasty Equilibrium</h1>
-    <p class="lede">Sharing a common estate and holding wealth privately are two equilibria of the same game. This paper shows that which one a society reaches depends on whether wealth can be seen, and that a dynasty trust rebuilds the sharing equilibrium for one family.</p>
-    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: draft 0.6, December 2026. Results come from proofs, small simulations with illustrative parameters, and cross-cultural tests. Comments are welcome.</p>
+    <p class="lede">Sharing a common estate and holding wealth privately are two equilibria of the same game. This paper shows that which one a society reaches depends on whether wealth can be seen, and asks how much of the sharing equilibrium a dynasty trust rebuilds.</p>
+    <p class="meta">Richard Berk &middot; Nest Egg Lab &middot; Status: draft 0.7, December 2026. Results come from proofs, small simulations with illustrative parameters, and cross-cultural tests. Comments are welcome.</p>
     <nav class="toc" aria-label="On this page"><a href="#claim">Claim</a><a href="#game">The game</a><a href="#results">Results</a><a href="#evidence">Evidence</a><a href="#custody">Custody</a><a href="#nothold">What did not hold</a><a href="#discussion">Discussion</a><a href="#code">Code</a></nav>
   </div>
 </header>
@@ -94,8 +94,9 @@
 <main class="wrap">
   <section id="claim">
     <h2>The claim</h2>
-    <p>Visible wealth favours sharing. Durable wealth that can be hidden breaks it. A dynasty trust rebuilds sharing for one family by moving custody out of the members&rsquo; hands.</p>
+    <p>Visible wealth favours sharing. Durable wealth that can be hidden breaks it. A dynasty trust moves custody out of the members&rsquo; hands. Depending on how it is written, that can rebuild sharing among a family&rsquo;s living members, or only protect each heir&rsquo;s line from the heir.</p>
     <p>The paper does not claim that a forager band and a trust are the same institution. A trust has a founder, membership by descent, and no way to leave with assets. The claim is that the same game, under different conditions, gives both.</p>
+    <p><strong>Two kinds of sharing.</strong> An estate can be shared among the living (siblings and cousins drawing on one pot) or with the unborn (the current holder may use it but cannot take the capital). A band shares widely among the living and passes on little. A modern trust always shares with the unborn and often does not share among the living at all. The model below is about sharing among the living. The custody section says what carries over to trusts and what does not.</p>
   </section>
 
   <section id="game">
@@ -139,14 +140,28 @@
   </section>
 
   <section id="custody">
-    <h2>Custody: how a dynasty trust rebuilds the sharing equilibrium</h2>
+    <h2>Custody: what a dynasty trust rebuilds, and what it does not</h2>
     <p>Once wealth can be hidden, members sharing a closed estate is no longer an equilibrium on its own. Three things restore it:</p>
     <ul>
       <li><strong>An outside sanction.</strong> Sharing is stable again exactly when the sanction exceeds the gain from hiding, net of the group&rsquo;s insurance. <span class="ev">Proven</span></li>
       <li><strong>Custody.</strong> If title and information sit with a third party, members cannot hide or carve up what they do not hold. <span class="ev">Argued</span></li>
       <li><strong>Who pays the enforcer.</strong> A revenue-seeking enforcer protects shared estates only when fees from estate-holders exceed its tax take from private wealth by more than the difference in enforcement cost. As wealth becomes more durable, dismantling a shared estate gets cheaper and protecting one dearer. <span class="ev">Proven</span></li>
     </ul>
-    <p>A dynasty trust is all three: custody with a trustee, a few fiduciary rules behind it, and a price only large estates pay. That places it in the bottom-left cell of the table: a sharing equilibrium rebuilt for one lineage.</p>
+    <p>A dynasty trust combines all three: custody with a trustee, a few fiduciary rules behind it, and a price only large estates pay. What that custody protects depends on the trust&rsquo;s terms, and practice runs along a spectrum.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Form of trust</th><th>Shared among the living?</th><th>Shared with the unborn?</th><th>Nearest regime</th></tr></thead>
+      <tbody>
+        <tr><td>Pot trust: one fund, the trustee decides among many beneficiaries</td><td>Yes</td><td>Yes</td><td>Parochial estate</td></tr>
+        <tr><td>Pot, then split: one fund until the youngest child reaches a set age</td><td>For a time</td><td>Yes</td><td>Parochial estate, then closed property per line</td></tr>
+        <tr><td>Separate shares: one trust per child, dividing again at each death</td><td>No</td><td>Yes</td><td>Closed property per line, with a lock on capital</td></tr>
+        <tr><td>Heir-controlled shares: the heir is trustee, or can replace the trustee</td><td>No</td><td>Weakly</td><td>Closed property</td></tr>
+        <tr><td>Separate shares that invest together through a family company or office</td><td>Risk and management only</td><td>Yes</td><td>Open question</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>What this changes.</strong> An earlier draft placed the dynasty trust in the bottom-left cell of the regime table, a sharing equilibrium rebuilt for one lineage. That holds for a pot trust. Practitioner sources describe separate shares as a common choice, and the usual long-run shape of a dynasty trust as a tree that divides again at each death. One trust company calls the pot form the less common approach, though another note from the same firm says dynasty trusts often use it to spread taxable income. No statistics on the split were found. <span class="ev">Argued, from practitioner descriptions</span></p>
+    <p><strong>The lock against oneself.</strong> In a separate-share trust the game is no longer between members. It is between each holder and that holder&rsquo;s descendants: consume the capital, or pass it on. Custody answers this the way it answers hiding, by keeping title away from the person tempted. The model does not yet include this second game. <span class="ev">Open question</span></p>
+    <p><strong>A prediction.</strong> If sharing among the living is harder to sustain than a lock on capital, trusts should drift from pots toward separate shares as families grow, and toward heir control as heirs gain the power to choose their trustee. That would be the move from parochial estate to closed property, repeated inside the trust form. <span class="ev">Open question</span> It needs data on trust terms.</p>
+    <p class="src">Sources for practice: <a href="https://greenleaftrust.com/missives/pot-trusts/">Greenleaf Trust on pot trusts</a>; <a href="https://www.kiplinger.com/retirement/estate-planning/605036/pot-trusts-why-theyre-the-fairest-trust-structure-of-them-all">Kiplinger on pot and separate trusts</a>; <a href="https://www.alperlaw.com/asset-protection/dynasty-trust/">Alper Law on dynasty trusts</a>; <a href="https://delawarelaw.widener.edu/files/resources/cmhaywarddynastytrusts.pdf">Hayward, &ldquo;Dynasty Trusts: Nothing Lasts Forever&rdquo;</a>.</p>
   </section>
 
   <section id="nothold">
